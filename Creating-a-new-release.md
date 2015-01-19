@@ -90,10 +90,14 @@ For full details, see the [Sonatype OSS Maven Repository Usage Guide](https://do
 
 * Create new release notes at https://github.com/concordion/concordion/releases
 
+## Update the common extension build project
+* In the `concordion-extension-build` project, update the Concordion version in `extension-build.gradle`
+* Commit and push
+
 ## Announce
 
-* Wait until the Maven Central and website changes have propogated
-* Announce to the mailing list and twitter
+* Wait until the [Maven Central](http://repo1.maven.org/maven2/org/concordion/concordion/) and [Concordion website](http://concordion.org/Download.html) changes have propogated
+* Announce to the mailing list and Twitter
 
 # Rolling back a release
 

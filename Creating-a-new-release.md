@@ -90,6 +90,11 @@ For full details, see the [Sonatype OSS Maven Repository Usage Guide](https://do
 
 * Create new release notes at https://github.com/concordion/concordion/releases
 
+## Announce
+
+* Wait until the Maven Central and website changes have propogated
+* Announce to the mailing list and twitter
+
 # Rolling back a release
 
 *   Reset the version number in gradle.properties, and commit and push to GitHub.

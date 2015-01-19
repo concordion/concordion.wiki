@@ -7,7 +7,8 @@ The project is using the [Nexus](https://github.com/bmuschko/gradle-nexus-plugin
 *   A GPG client is installed on your command line path. For more information, please refer to [http://www.gnupg.org/](http://www.gnupg.org/).
 *   You have created your GPG keys and distributed your public key to hkp://pool.sks-keyservers.net/. For more information, please refer to [How To Generate PGP Signatures With Maven](https://docs.sonatype.org/display/Repository/How+To+Generate+PGP+Signatures+With+Maven).
 *   You have a [Sonatype JIRA account](https://issues.sonatype.org), which has [approval](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide#SonatypeOSSMavenRepositoryUsageGuide-3.CreateaJIRAticket) for publishing to the Concordion project.
-*   You have configured your gradle.properties, typically located in your ~/.gradle directory:
+* You have a Bintray account, and are a member of the [Concordion](https://bintray.com/concordion/) organization.
+*   You have configured your gradle.properties, typically located in your ~/.gradle directory: 
 ```
 signing.keyId=your-key-id
 signing.password=your-key-password
@@ -16,24 +17,36 @@ signing.secretKeyRingFile=your-home-dir/.gnupg/secring.gpg
 nexusUsername=your-jira-username
 nexusPassword=your-jira-password
 ```
-
-  where _your-key-id_ and _your-key-password_ relate to your GPG key, _your-home-dir_ is set to the location of your home directory which contains the <tt>.gnupg</tt> sub-directory, and  _your-jira-username_ and _your-jira-password_ are the credentials for your Sonatype JIRA account.
+where _your-key-id_ and _your-key-password_ relate to your GPG key, _your-home-dir_ is set to the location of your home directory which contains the <tt>.gnupg</tt> sub-directory, and  _your-jira-username_ and _your-jira-password_ are the credentials for your Sonatype JIRA account.
+ * You have a Java 1.5 JDK installed (the release build checks for compatibility with Java 5 libraries)
+ * The environment variable JAVA5_BOOTCLASSPATH is set to the location of the JDK 1.5 `rt.jar` file. For example, `export JAVA5_BOOTCLASSPATH=/local/java/jdk/jdk1.5.0_22/jre/lib/rt.jar`
 
 # Publishing a snapshot
 
-*   Ensure the <tt>gradle.properties</tt> file contains the correct version, and ends with <tt>-SNAPSHOT</tt>.
+*   Ensure the `gradle.properties` file contains the correct version, and ends with `-SNAPSHOT`.
 *   Commit and push all the changes to GitHub.
-*   Run <tt>gradle uploadArchives</tt>.
+*   Run `./gradlew uploadArchives`.
 *   The snapshot should appear under [https://oss.sonatype.org/content/repositories/snapshots/org/concordion/concordion](https://oss.sonatype.org/content/repositories/snapshots/org/concordion/concordion).
 
 # Performing a release
 
-*   Commit and push all the changes to GitHub. (The release plugin will fail if you have any changes that aren&#x27;t committed and pushed.)
-*   Run <tt>gradle release</tt>. During this build, Gradle will prompt for the version number of the release, and for the next version number to use. See [here](https://github.com/townsfolk/gradle-release#introduction) for the steps taken by the release plugin.
+*   Commit and push all the changes to GitHub. (The release plugin will fail if you have any changes that aren't committed and pushed.)
+
+* __Note__, this step needs some work to create the dist file with the correct version number.  Run `./gradlew distZip release`. During this build, Gradle will prompt for the version number of the release, and for the next version number to use. See [here](https://github.com/townsfolk/gradle-release#introduction) for the steps taken by the release plugin.
+
+
+
+## Checking the release
+
+* Copy the new library to the lib folder of the concordion-kickstart project, and remove the old version
+* In Eclipse, update the project's classpath to reference the new version
+* Update the version numbers in the build.gradle and build.xml files
+* Commit and push the changes to this project
+* Run the tests with different versions of the JRE to check compatibility with different Java versions
 
 ## Releasing the artifacts to Maven Central
 
-The <tt>gradle release</tt> task also triggers the <tt>uploadArchives</tt> task to upload the artifacts to Sonatype&#x27;s OSS staging repository.  
+The `gradle release` task also triggers the `uploadArchives` task to upload the artifacts to Sonatype&#x27;s OSS staging repository.  
 
 To complete the release, you must Close and Release the artifacts: 
 
@@ -45,6 +58,37 @@ To complete the release, you must Close and Release the artifacts:
 6.  Click the Release button.
 
 For full details, see the [Sonatype OSS Maven Repository Usage Guide](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide#SonatypeOSSMavenRepositoryUsageGuide-8a.ReleaseIt). 
+
+## Creating a concordion-kickstart distribution
+
+*   Run `ant dist`.
+
+## Uploading the artifacts
+
+* From https://bintray.com/concordion/downloads, select `New version`
+  * Use the release number for the name
+  * Add a description
+  * Click create version
+  * Update the VCS tag
+  * Open the download page for the new version
+    * Upload the `concordion-xxx.zip` file (from `concordion\build\distributions` folder) and `concordion-kickstart-x.x.x.zip` file (from `concordion-kickstart/dist` folder)
+  * Save changes
+  * Publish
+
+## Update the website
+
+* In the `concordion-website` project, edit:
+  * `Download.html` - update the download link and Maven version and release notes
+  * `Tutorial.html` and `Tutorial_es.html` - update the version numbers
+  * Update the specs:
+    * `mkdir static-content/dist/x.x.x`, where _x.x.x_ is the new version number
+    * `cp -av build/reports/spec/ ../concordion-website/static-content/dist/x.x.x`, where _x.x.x_ is the new version number
+    * `find . -name "*.html" -print0 | xargs -0 sed -i 's/x.x.p\/spec/x.x.x\/spec/g'`, where _x.x.x_ is the new version number and _x.x.p_ is the previous version number
+  * Commit and push the changes
+
+## Updating Github release notes
+
+* Create new release notes at https://github.com/concordion/concordion/releases
 
 # Rolling back a release
 

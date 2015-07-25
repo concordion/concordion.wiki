@@ -81,8 +81,7 @@ For full details, see the [Sonatype OSS Maven Repository Usage Guide](https://do
   * `Download.html` - update the download link and Maven version and release notes
   * `Tutorial.html` and `Tutorial_es.html` - update the version numbers
   * Update the specs:
-    * `mkdir static-content/dist/x.x.x`, where _x.x.x_ is the new version number
-    * `cp -av build/reports/spec/ ../concordion-website/static-content/dist/x.x.x`, where _x.x.x_ is the new version number
+    * `cp -av build/reports/spec/ ../concordion-website/dist/x.x.x`, where _x.x.x_ is the new version number
     * `find . -name "*.html" -print0 | xargs -0 sed -i 's/x.x.p\/spec/x.x.x\/spec/g'`, where _x.x.x_ is the new version number and _x.x.p_ is the previous version number
   * Commit and push the changes
 

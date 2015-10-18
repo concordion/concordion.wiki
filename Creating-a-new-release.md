@@ -1,6 +1,8 @@
 # Introduction
 
-The project is using the [Nexus](https://github.com/bmuschko/gradle-nexus-plugin) and [release](https://github.com/townsfolk/gradle-release) plugins for Gradle. 
+The project has been using the [Nexus](https://github.com/bmuschko/gradle-nexus-plugin) and [release](https://github.com/townsfolk/gradle-release) plugins for Gradle. 
+
+It is currently transitioning to deploy to Bintray, and host snapshots on oss.jfrog.org. The following instructions will be updated as this work progresses.
 
 # <a name="Pre-conditions"></a>Pre-conditions[](#Pre-conditions)
 
@@ -16,6 +18,9 @@ signing.secretKeyRingFile=your-home-dir/.gnupg/secring.gpg
 
 nexusUsername=your-jira-username
 nexusPassword=your-jira-password
+
+bintrayUsername=<your Bintray username>
+bintrayApiKey=<your Bintray api key>
 ```
 where _your-key-id_ and _your-key-password_ relate to your GPG key, _your-home-dir_ is set to the location of your home directory which contains the <tt>.gnupg</tt> sub-directory, and  _your-jira-username_ and _your-jira-password_ are the credentials for your Sonatype JIRA account.
  * You have a Java 1.5 JDK installed (the release build checks for compatibility with Java 5 libraries)
@@ -25,8 +30,8 @@ where _your-key-id_ and _your-key-password_ relate to your GPG key, _your-home-d
 
 *   Ensure the `gradle.properties` file contains the correct version, and ends with `-SNAPSHOT`.
 *   Commit and push all the changes to GitHub.
-*   Run `./gradlew uploadArchives`.
-*   The snapshot should appear under [https://oss.sonatype.org/content/repositories/snapshots/org/concordion/concordion](https://oss.sonatype.org/content/repositories/snapshots/org/concordion/concordion).
+*   Run `./gradlew publishSnapshot`.
+*   The snapshot should appear under [https://oss.jfrog.org/artifactory/libs-snapshot/org/concordion](https://oss.jfrog.org/artifactory/libs-snapshot/org/concordion).
 
 # Performing a release
 

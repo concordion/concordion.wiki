@@ -30,14 +30,14 @@ where _your-key-id_ and _your-key-password_ relate to your GPG key, _your-home-d
 
 *   Ensure the `gradle.properties` file contains the correct version, and ends with `-SNAPSHOT`.
 *   Commit and push all the changes to GitHub.
-*   Run `./gradlew publishSnapshot`.
+*   Run `./gradlew -b publish.gradle publishSnapshot`.
 *   The snapshot should appear under [https://oss.jfrog.org/artifactory/libs-snapshot/org/concordion](https://oss.jfrog.org/artifactory/libs-snapshot/org/concordion).
 
 # Performing a release
 
 *   Commit and push all the changes to GitHub. (The release plugin will fail if you have any changes that aren't committed and pushed.)
 
-* __Note__, this step needs some work to create the dist file with the correct version number.  Run `./gradlew distZip release`. During this build, Gradle will prompt for the version number of the release, and for the next version number to use. See [here](https://github.com/townsfolk/gradle-release#introduction) for the steps taken by the release plugin.
+* __Note__, this step needs some work to create the dist file with the correct version number.  Run `./gradlew -b publish.gradle distZip release`. During this build, Gradle will prompt for the version number of the release, and for the next version number to use. See [here](https://github.com/townsfolk/gradle-release#introduction) for the steps taken by the release plugin.
 
 
 

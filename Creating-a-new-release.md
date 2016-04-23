@@ -36,15 +36,10 @@ where _your-key-id_ and _your-key-password_ relate to your GPG key, _your-home-d
 # Performing a release
 
 * Commit and push all the changes to GitHub. (The release plugin will fail if you have any changes that aren't committed and pushed.)
-
 * Checkout the master branch, if not already checked out.
-
 * Run `./gradlew clean test javadoc`
-
 * Run `./gradlew -b publish.gradle publishDocs publishRelease`. During this build, Gradle will prompt for the version number of the release, and for the next version number to use. See [here](https://github.com/townsfolk/gradle-release#introduction) for the steps taken by the release plugin.
-
 * Create release notes on Github, selecting the version number of the release as the tag.
-
 * Attach the binary from distributions/concordion-_x.y.z_.zip to the release notes.
 
 ## Updating dependent projects
@@ -76,35 +71,10 @@ git commit -m "Updated concordion version to 2.0.1"
 git push
 ```
   * cd complete
-  * 
+  * ./gradlew test
+
+* Update version number in concordion-extension-build/extension-build.gradle
 * Update version numbers in concordion-website/_includes/download.md
-* 
-## Checking the release
-
-* Copy the new library to the lib folder of the concordion-kickstart project, and remove the old version
-* In Eclipse, update the project's classpath to reference the new version
-* Update the version numbers in the build.gradle and build.xml files
-* Commit and push the changes to this project
-* Run the tests with different versions of the JRE to check compatibility with different Java versions
-
-## Releasing the artifacts to Maven Central
-
-The `gradle release` task also triggers the `uploadArchives` task to upload the artifacts to Sonatype&#x27;s OSS staging repository.  
-
-To complete the release, you must Close and Release the artifacts: 
-
-1.  Login to the [Nexus UI](https://oss.sonatype.org/).
-2.  Go to Staging Repositories page.
-3.  Select the staging repository for org.concordion.
-4.  Click the Close button.
-5.  After it has closed the repository, select the closed staging repository for org.concordion.
-6.  Click the Release button.
-
-For full details, see the [Sonatype OSS Maven Repository Usage Guide](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide#SonatypeOSSMavenRepositoryUsageGuide-8a.ReleaseIt). 
-
-## Creating a concordion-kickstart distribution
-
-*   Run `ant dist`.
 
 ## Uploading the artifacts
 
@@ -114,38 +84,10 @@ For full details, see the [Sonatype OSS Maven Repository Usage Guide](https://do
   * Click create version
   * Update the VCS tag
   * Open the download page for the new version
-    * Upload the `concordion-xxx.zip` file (from `concordion\build\distributions` folder) and `concordion-kickstart-x.x.x.zip` file (from `concordion-kickstart/dist` folder)
+    * Upload the `concordion-xxx.zip` file (from `concordion\build\distributions` folder)
   * Save changes
   * Publish
 
-## Update the website
-
-* In the `concordion-website` project, edit:
-  * `Download.html` - update the download link and Maven version and release notes
-  * `Tutorial.html` and `Tutorial_es.html` - update the version numbers
-  * Update the specs:
-    * `cp -av build/reports/spec/ ../concordion-website/dist/x.x.x`, where _x.x.x_ is the new version number
-    * `find . -name "*.html" -print0 | xargs -0 sed -i 's/x.x.p\/spec/x.x.x\/spec/g'`, where _x.x.x_ is the new version number and _x.x.p_ is the previous version number
-  * Commit and push the changes
-
-## Updating Github release notes
-
-* Create new release notes at https://github.com/concordion/concordion/releases
-
-## Update the common extension build project
-* In the `concordion-extension-build` project, update the Concordion version in `extension-build.gradle`
-* Commit and push
-
 ## Announce
 
-* Wait until the [Maven Central](http://repo1.maven.org/maven2/org/concordion/concordion/) and [Concordion website](http://concordion.org/Download.html) changes have propogated
 * Announce to the mailing list and Twitter
-
-# Rolling back a release
-
-*   Reset the version number in gradle.properties, and commit and push to GitHub.
-*   If the release was pushed to Sonatype OSS, you must Drop the artifacts:
-  1. Login to the <a href="https://oss.sonatype.org/" rel="nofollow">Nexus UI</a>.
-  2. Go to Staging Repositories page.
-  3. Select the staging repository for org.concordion.
-  4. Click the Drop button.

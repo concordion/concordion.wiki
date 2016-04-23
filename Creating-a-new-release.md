@@ -43,8 +43,42 @@ where _your-key-id_ and _your-key-password_ relate to your GPG key, _your-home-d
 
 * Run `./gradlew -b publish.gradle publishDocs publishRelease`. During this build, Gradle will prompt for the version number of the release, and for the next version number to use. See [here](https://github.com/townsfolk/gradle-release#introduction) for the steps taken by the release plugin.
 
-* Create release notes on Github, selecting the version number of the release as the tag
+* Create release notes on Github, selecting the version number of the release as the tag.
 
+* Attach the binary from distributions/concordion-_x.y.z_.zip to the release notes.
+
+## Updating dependent projects
+
+* Update Concordion version in all branches of the concordion-scope-examples project, for example using:
+```
+#! /bin/bash
+for branch in global_parallel global_serial per_example_parallel per_example_parallel_scoped per_example_serial per_example_serial_scoped per_spec_parallel per_spec_serial per_spec_serial_with_example_hooks
+do
+    git checkout $branch
+    git pull
+    sed -i 's/concordion:2\.0\.0/concordion:2\.0\.1/g' build.gradle
+    ./gradlew test
+    git add build.gradle
+    git commit -m "Updated concordion version to 2.0.1"
+    git push
+done
+```
+* Update Concordion version in all folders of the concordion-tutorial project, for example using:
+```
+#! /bin/bash
+git pull
+for folder in complete  documented  initial  instrumented  instrumenting
+do./gradlew test
+    sed -i 's/concordion:2\.0\.0/concordion:2\.0\.1/g' $folder/build.gradle
+done
+git add .
+git commit -m "Updated concordion version to 2.0.1"
+git push
+```
+  * cd complete
+  * 
+* Update version numbers in concordion-website/_includes/download.md
+* 
 ## Checking the release
 
 * Copy the new library to the lib folder of the concordion-kickstart project, and remove the old version

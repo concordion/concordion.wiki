@@ -37,9 +37,8 @@ where _your-key-id_ and _your-key-password_ relate to your GPG key, _your-home-d
 
 * Commit and push all the changes to GitHub. (The release plugin will fail if you have any changes that aren't committed and pushed.)
 * Checkout the master branch, if not already checked out.
-* Run `./gradlew clean test javadoc`
-* Run `./gradlew -b publish.gradle publishDocs publishRelease`. During this build, Gradle will prompt for the version number of the release, and for the next version number to use. See [here](https://github.com/townsfolk/gradle-release#introduction) for the steps taken by the release plugin.
-* Create release notes on Github, selecting the version number of the release as the tag.
+* Run `./gradlew -b publish.gradle publishRelease`. During this build, Gradle will prompt for the version number of the release, and for the next version number to use. See [here](https://github.com/townsfolk/gradle-release#introduction) for the steps taken by the release plugin.
+* Create [release notes](https://github.com/concordion/concordion/releases) on Github, selecting the version number of the release as the tag.
 * Attach the binary from distributions/concordion-_x.y.z_.zip to the release notes.
 
 ## Updating dependent projects

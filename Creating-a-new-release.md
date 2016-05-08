@@ -63,8 +63,11 @@ done
 #! /bin/bash
 git pull
 for folder in complete  documented  initial  instrumented  instrumenting
-do./gradlew test
+do
     sed -i 's/concordion:2\.0\.0/concordion:2\.0\.1/g' $folder/build.gradle
+    cd $folder
+    ./gradlew test
+    cd ..
 done
 git add .
 git commit -m "Updated concordion version to 2.0.1"

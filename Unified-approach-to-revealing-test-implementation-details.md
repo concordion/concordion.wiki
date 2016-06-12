@@ -37,6 +37,7 @@ Create a unified approach to storing and revealing implementation details.
 
 * Can display details per command, per example, per specification. For complex commands (eg. execute on a table, verify rows, execute on a list), the information can be displayed per table row or list item.
 * Choice of how the information is displayed - eg. inline, linked
+* Supports multiple logging frameworks (though some could be restricted eg. in support for parallel runner)
 
 ### Constraints
 * Screenshots are expensive to take and store in terms of time and disk space. Some decisions must be made at, or prior to, runtime about the amount of data to store.

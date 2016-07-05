@@ -17,11 +17,12 @@ The extensions that currently reveal implementation details include:
 | Storyboard      | Screenshots, Text| ✖           | ✔             | ✔           | ✔        |  ✔     | ✖         |  ✔     |
 | Logback         | Logs             | ✖           | ✖             | ✔           | ✔        |  ✖     | ✔         |  ✔     |
 
-### Issues
+### Issues to be addressed by this proposal
 
 1. The screenshot/storyboard data is not correlated with the logging data. Correlating this data would be more useful for users, allowing greater insight into what is happening at runtime.
 2. The choice of how the data is displayed to the user is determined at compile time by the choice of extension.
 3. Data is duplicated if you wish to display it in multiple ways - eg. Screenshot + Storyboard store their own copies of the screenshot
+4. Debugging issues with complex, ajax heavy web applications can be difficult with text based logs.
 
 ## Proposal
 

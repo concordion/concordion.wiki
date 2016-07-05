@@ -6,6 +6,8 @@ As described in [David Peterson's blog](http://blog.davidpeterson.co.uk/2011/01/
 
 ![testing conflict resolved](http://www.davidpeterson.co.uk/image/agile/testing-conflict-resolved.png)
 
+In addition to revealing implementation details to business and testers, these extensions also aid in debugging.
+
 ### Current Extensions
 
 The extensions that currently reveal implementation details include:
@@ -19,10 +21,9 @@ The extensions that currently reveal implementation details include:
 
 ### Issues to be addressed by this proposal
 
-1. The screenshot/storyboard data is not correlated with the logging data. Correlating this data would be more useful for users, allowing greater insight into what is happening at runtime.
+1. The screenshot/storyboard data is not correlated with the logging data. Correlating this data would be more useful for users, allowing greater insight into what is happening at runtime and aiding in debugging.
 2. The choice of how the data is displayed to the user is determined at compile time by the choice of extension.
 3. Data is duplicated if you wish to display it in multiple ways - eg. Screenshot + Storyboard store their own copies of the screenshot
-4. Debugging issues with complex, ajax heavy web applications can be difficult with text based logs.
 
 ## Proposal
 
@@ -31,7 +32,7 @@ Create a unified approach to storing and revealing implementation details.
 ### Properties
 
 * Unobtrusive - so the readability of the specification is not affected
-* Extensibile - eg adding videos or links to videos at SauceLabs
+* Extensibile - eg adding videos or links to videos from SauceLabs
 * Flexible - allowing the user to determine what is and isn't displayed in their specification
 
 ### Features

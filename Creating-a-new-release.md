@@ -79,7 +79,7 @@ git push
   * ./gradlew test
 
 * Update version number in concordion-extension-build/extension-build.gradle
-* Update version number in concordion-template-java/build.gradle
+* Update version number in concordion-template-java/build.gradle and concordion-template-java/pom.xml
 * Update version numbers in concordion-website/_includes/download.md
 
 ## Uploading the artifacts

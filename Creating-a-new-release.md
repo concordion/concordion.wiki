@@ -44,6 +44,8 @@ where _your-key-id_ and _your-key-password_ relate to your GPG key, _your-home-d
 
 ## Updating dependent projects
 
+Wait until the project is published on [Maven Central](http://repo1.maven.org/maven2/org/concordion/concordion/)
+
 * Update Concordion version in all branches of the concordion-scope-examples project, for example using:
 ```
 #! /bin/bash

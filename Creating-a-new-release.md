@@ -12,19 +12,13 @@ It is currently transitioning to deploy to Bintray, and host snapshots on oss.jf
 * You have a Bintray account, and are a member of the [Concordion](https://bintray.com/concordion/) organization.
 *   You have configured your gradle.properties, typically located in your ~/.gradle directory: 
 ```
-signing.keyId=your-key-id
-signing.password=your-key-password
-signing.secretKeyRingFile=your-home-dir/.gnupg/secring.gpg
-
-nexusUsername=your-jira-username
-nexusPassword=your-jira-password
+sonatypeUsername=your-jira-username
+sonatypePassword=your-jira-password
 
 bintrayUsername=<your Bintray username>
 bintrayApiKey=<your Bintray api key>
 ```
-where _your-key-id_ and _your-key-password_ relate to your GPG key, _your-home-dir_ is set to the location of your home directory which contains the <tt>.gnupg</tt> sub-directory, and  _your-jira-username_ and _your-jira-password_ are the credentials for your Sonatype JIRA account.
- * You have a Java 1.5 JDK installed (the release build checks for compatibility with Java 5 libraries)
- * The environment variable JAVA5_BOOTCLASSPATH is set to the location of the JDK 1.5 `rt.jar` file. For example, `export JAVA5_BOOTCLASSPATH=/local/java/jdk/jdk1.5.0_22/jre/lib/rt.jar`
+where _your-jira-username_ and _your-jira-password_ are the credentials for your Sonatype JIRA account.
 
 # Publishing a snapshot
 

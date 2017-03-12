@@ -47,7 +47,7 @@ for branch in per_suite_parallel per_suite_serial per_example_parallel per_examp
 do
     git checkout $branch
     git pull
-    sed -i 's/concordion:2\.0\.0/concordion:2\.0\.1/g' build.gradle
+    sed -i '' 's/concordion:2\.0\.0/concordion:2\.0\.1/g' build.gradle
     ./gradlew test
     git add build.gradle
     git commit -m "Updated concordion version to 2.0.1"
@@ -60,7 +60,7 @@ done
 git pull
 for folder in complete  documented  initial  instrumented  instrumenting
 do
-    sed -i 's/concordion:2\.0\.0/concordion:2\.0\.1/g' $folder/build.gradle
+    sed -i '' 's/concordion:2\.0\.0/concordion:2\.0\.1/g' $folder/build.gradle
     cd $folder
     ./gradlew test
     cd ..

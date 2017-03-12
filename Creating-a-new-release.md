@@ -54,7 +54,7 @@ do
     git push
 done
 ```
-* Update Concordion version in all folders of the concordion-tutorial project, for example using:
+* Update Concordion version in all folders of the concordion-tutorial-java-markdown and concordion-tutorial-java-html projects, for example using:
 ```
 #! /bin/bash
 git pull

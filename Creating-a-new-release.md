@@ -43,31 +43,37 @@ Wait until the project is published on [Maven Central](http://repo1.maven.org/ma
 * Update Concordion version in all branches of the concordion-scope-examples project, for example using:
 ```
 #! /bin/bash
+version=2.1.0
 for branch in per_suite_parallel per_suite_serial per_example_parallel per_example_parallel_scoped per_example_serial per_example_serial_scoped per_spec_parallel per_spec_serial per_spec_serial_with_example_hooks
 do
     git checkout $branch
     git pull
-    sed -i '' 's/concordion:2\.0\.0/concordion:2\.0\.1/g' build.gradle
+    sed -i '' "s/concordion:[0-9]\.[0-9]\.[0-9]/concordion:$version/g" build.gradle
     ./gradlew test
+    sed -i '' "s/<concordion.version>[0-9]\.[0-9]\.[0-9]/<concordion.version>$version/g" pom.xml
+    mvn test
     git add build.gradle
-    git commit -m "Updated concordion version to 2.0.1"
+    git commit -m "Updated concordion version to $version"
     git push
 done
 ```
 * Update Concordion version in all folders of the concordion-tutorial-java-markdown and concordion-tutorial-java-html projects, for example using:
 ```
 #! /bin/bash
+version=2.1.0
 git pull
 for folder in complete  documented  initial  instrumented  instrumenting
 do
-    sed -i '' 's/concordion:2\.0\.0/concordion:2\.0\.1/g' $folder/build.gradle
     cd $folder
+    sed -i '' "s/concordion:[0-9]\.[0-9]\.[0-9]/concordion:$version/g" build.gradle
+    sed -i '' "s/<concordion.version>[0-9]\.[0-9]\.[0-9]/<concordion.version>$version/g" pom.xml
     ./gradlew test
+    mvn test
     cd ..
-done
+done;
 git add .
-git commit -m "Updated concordion version to 2.0.1"
-git push
+git commit -m "Updated Concordion version to $version"
+git push origin master
 ```
   * cd complete
   * ./gradlew test

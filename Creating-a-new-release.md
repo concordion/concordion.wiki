@@ -53,6 +53,7 @@ do
     sed -i '' "s/<concordion.version>[0-9]\.[0-9]\.[0-9]/<concordion.version>$version/g" pom.xml
     mvn test
     git add build.gradle
+    git add pom.xml
     git commit -m "Updated concordion version to $version"
     git push
 done

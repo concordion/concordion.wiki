@@ -29,6 +29,7 @@ where _your-jira-username_ and _your-jira-password_ are the credentials for your
 
 # Performing a release
 
+* Check that `gradle.properties` contains the desired version number.
 * Commit and push all the changes to GitHub. (The release plugin will fail if you have any changes that aren't committed and pushed.)
 * Checkout the master branch, if not already checked out.
 * Run `./gradlew -b publish.gradle publishRelease`. During this build, Gradle will prompt for the version number of the release, and for the next version number to use. See [here](https://github.com/townsfolk/gradle-release#introduction) for the steps taken by the release plugin.

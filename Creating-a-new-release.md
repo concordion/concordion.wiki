@@ -17,6 +17,7 @@ sonatypePassword=your-jira-password
 
 bintrayUsername=<your Bintray username>
 bintrayApiKey=<your Bintray api key>
+bintrayPassphrase=<your Bintray passphrase>
 ```
 where _your-jira-username_ and _your-jira-password_ are the credentials for your Sonatype JIRA account.
 

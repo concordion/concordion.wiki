@@ -2,7 +2,7 @@
 
 The project has been using the [Nexus](https://github.com/bmuschko/gradle-nexus-plugin) and [release](https://github.com/townsfolk/gradle-release) plugins for Gradle. 
 
-It is currently transitioning to deploy to Bintray, and host snapshots on oss.jfrog.org. The following instructions will be updated as this work progresses.
+It is deployed to Bintray (which then replicates the release to Maven Central Nexus), with snapshots hosted on oss.jfrog.org. The following instructions will be updated as this work progresses.
 
 # <a name="Pre-conditions"></a>Pre-conditions[](#Pre-conditions)
 

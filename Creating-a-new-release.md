@@ -86,20 +86,6 @@ git push origin master
 * Update version number in concordion-template-java/build.gradle and concordion-template-java/pom.xml
 * Update version numbers in concordion-website/_includes/download.md
 
-## Uploading the artifacts
-
-**TODO - Update to use Github rather than bintray**
-
-* From https://bintray.com/concordion/downloads, select `New version`
-  * Use the release number for the name
-  * Add a description
-  * Click create version
-  * Update the VCS tag
-  * Open the download page for the new version
-    * Upload the `concordion-xxx.zip` file (from `concordion\build\distributions` folder)
-  * Save changes
-  * Publish
-
 ## Announce
 
 * Announce to the mailing list and Twitter

@@ -46,7 +46,7 @@ Wait until the project is published on [Maven Central](http://repo1.maven.org/ma
 * Update Concordion version in all branches of the concordion-scope-examples project, for example using:
 ```
 #! /bin/bash
-version=3.1.0
+version=3.1.1
 for branch in per_suite_parallel per_suite_serial per_example_parallel per_example_parallel_scoped per_example_serial per_example_serial_scoped per_spec_parallel per_spec_serial per_spec_serial_with_example_hooks
 do
     git checkout $branch
@@ -64,7 +64,7 @@ done
 * Update Concordion version in all folders of the concordion-tutorial-java-markdown and concordion-tutorial-java-html projects, for example using:
 ```
 #! /bin/bash
-version=3.1.0
+version=3.1.1
 git pull
 for folder in complete  documented  initial  instrumented  instrumenting
 do
@@ -79,8 +79,6 @@ git add .
 git commit -m "Updated Concordion version to $version"
 git push origin master
 ```
-  * cd complete
-  * ./gradlew test
 
 * Update version number in concordion-extension-build/extension-build.gradle
 * Update version number in concordion-template-java/build.gradle and concordion-template-java/pom.xml

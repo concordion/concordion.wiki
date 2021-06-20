@@ -33,7 +33,7 @@ where _<your-jira-username>_ and _<your-jira-password>_ are the credentials for 
 * Check that `gradle.properties` contains the desired version number.
 * Commit and push all the changes to GitHub. (The release plugin will fail if you have any changes that aren't committed and pushed.)
 * Checkout the master branch, if not already checked out.
-* Either run `./gradlew clean test javadoc distZip publishDocs publishToSonatype closeSonatypeStagingRepository` and manually release the build from the Nexus staging repository or run `./gradlew clean test javadoc distZip publishDocs publishToSonatype closeAndReleaseSonatypeStagingRepository` if you are confident. See the [Gradle Nexus Publish Plugin](https://github.com/gradle-nexus/publish-plugin) for more details.
+* Either run `./gradlew clean test javadoc distZip gitPublishPush publishToSonatype closeSonatypeStagingRepository` and manually release the build from the Nexus staging repository or run `./gradlew clean test javadoc distZip gitPublishPush publishToSonatype closeAndReleaseSonatypeStagingRepository` if you are confident. See the [Gradle Nexus Publish Plugin](https://github.com/gradle-nexus/publish-plugin) for more details.
 <!--During this build, Gradle will prompt for the version number of the release, and for the next version number to use. See [here](https://github.com/townsfolk/gradle-release#introduction) for the steps taken by the release plugin.-->
 * Check that the specs published to [Github Pages](http://concordion.github.io/concordion/latest/spec/Concordion.html) ok
 * Create [release notes](https://github.com/concordion/concordion/releases) on Github, selecting the version number of the release as the tag.

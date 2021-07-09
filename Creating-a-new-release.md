@@ -46,7 +46,7 @@ Wait until the project is published on [Maven Central](http://repo1.maven.org/ma
 * Update Concordion version in all branches of the concordion-scope-examples project, for example using:
 ```
 #! /bin/bash
-version=3.1.1
+version=3.1.3
 for branch in per_suite_parallel per_suite_serial per_example_parallel per_example_parallel_scoped per_example_serial per_example_serial_scoped per_spec_parallel per_spec_serial per_spec_serial_with_example_hooks
 do
     git checkout $branch
@@ -64,7 +64,7 @@ done
 * Update Concordion version in all folders of the concordion-tutorial-java-markdown and concordion-tutorial-java-html projects, for example using:
 ```
 #! /bin/bash
-version=3.1.1
+version=3.1.3
 git pull
 for folder in complete  documented  initial  instrumented  instrumenting
 do
